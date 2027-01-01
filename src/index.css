@@ -1,0 +1,17 @@
+:root {
+  --msn-bg: #fdf9f6;
+  --msn-surface: #ffffff;
+  --msn-text: #2b2b2b;
+  --msn-muted: #6b6b6b;
+  --msn-border: #ededed;
+  --msn-link: #0067b8;
+  --msn-radius: 32px;
+  --header-height: 73px;
+}
+
+body {
+  margin: 0;
+  background-color: var(--msn-bg);
+  color: var(--msn-text);
+  font-family: "Segoe UI", system-ui, sans-serif;
+}

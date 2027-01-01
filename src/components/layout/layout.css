@@ -1,0 +1,245 @@
+/* HEADER */
+.header {
+    display: grid;
+    grid-template-columns: 275px minmax(0, 800px) 1fr;
+    grid-template-areas: "brand search actions";
+    align-items: center;
+    height: var(--header-height);
+    padding-right: 26px;
+    background-color: var(--msn-surface);
+    border-bottom: 1px solid var(--msn-border);
+}
+
+.header-brand {
+    grid-area: brand;
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    padding-left: 30px;
+}
+
+.header-button {
+    display: flex;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+}
+
+.header-logo {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 26px;
+    font-weight: 600;
+}
+
+.header-logo img {
+    height: 38px;
+}
+
+.header-search {
+    grid-area: search;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    height: 46px;
+    padding: 0 20px;
+    border: 1px solid var(--msn-border);
+    border-radius: 50px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.header-search svg {
+    flex-shrink: 0;
+    color: var(--msn-muted);
+}
+
+.header-input {
+    width: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+}
+
+.header-input:focus::placeholder {
+    color: transparent;
+}
+
+.header-actions {
+    grid-area: actions;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 24px;
+}
+
+.header-location {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #00416b;
+}
+
+.header-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: #efd5cc;
+    font-size: 13px;
+}
+
+/* Tablet dan mobile */
+@media (max-width: 991.98px) {
+    :root {
+        --header-height: 128px;
+    }
+
+    .header {
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+            "brand actions"
+            "search search";
+        grid-template-rows: 46px 46px;
+        row-gap: 10px;
+        align-content: center;
+        padding-right: 28px;
+    }
+
+    .header-brand {
+        padding-left: 28px;
+    }
+
+    .header-search {
+        justify-self: center;
+        width: min(422px, calc(100% - 16px));
+    }
+}
+
+/* Mobile */
+.header-temp {
+    display: none;
+}
+
+@media (max-width: 575.98px) {
+    .header {
+        padding-right: 19px;
+    }
+
+    .header-brand {
+        padding-left: 21px;
+    }
+
+    .header-actions {
+        gap: 18px;
+    }
+
+    .header-city {
+        display: none;
+    }
+
+    .header-temp {
+        display: inline;
+    }
+
+    .header-location svg {
+        order: -1;
+    }
+}
+
+.page {
+    display: grid;
+    grid-template-columns: 80px minmax(0, 842px) 300px;
+    justify-content: space-between;
+    column-gap: 40px;
+    padding: 25px 17px 60px 32px;
+}
+
+.page-main {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.page-video {
+    aspect-ratio: 16 / 9;
+}
+
+/* Tablet: sidebar disembunyikan */
+@media (max-width: 991.98px) {
+    .page {
+        grid-template-columns: 53px minmax(0, 1fr);
+        column-gap: 32px;
+        padding: 25px 54px 60px 32px;
+    }
+
+    .page-aside {
+        display: none;
+    }
+}
+
+/* Mobile: rail juga disembunyikan */
+@media (max-width: 575.98px) {
+    .page {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 25px 25px 60px;
+    }
+
+    .page-rail {
+        display: none;
+    }
+}
+
+/* RAIL KIRI */
+.rail {
+    position: sticky;
+    top: calc(var(--header-height) + 25px);
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 26px 0 0 11px;
+}
+
+.rail-button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+}
+
+.rail-button[aria-label="Video"] svg,
+.rail-button[aria-label="Riwayat"] svg,
+.rail-button[aria-label="Tersimpan"] svg {
+    transform: scaleX(1.1);
+}
+
+.rail-button.active::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 2px;
+    height: 20px;
+    background-color: currentColor;
+}
+
+@media (max-width: 991.98px) {
+    .rail {
+        padding-left: 0;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .rail {
+        display: none;
+    }
+}
