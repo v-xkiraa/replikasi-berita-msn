@@ -1,13 +1,13 @@
 import { Routes, Route, Navigate } from "react-router-dom";
-import VideoDetailPage from "./pages/VideoDetailPage";
+import ForYouPage from "./pages/ForYouPage";
 
 function App() {
   return (
     <Routes>
-      <Route path="/" element={<VideoDetailPage />} />
-      <Route path="/video/:videoId" element={<VideoDetailPage />} />
+      <Route path="/" element={<ForYouPage />} />
+      <Route path="/video/:videoId" element={<ForYouPage />} />
       <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
+    </Routes> 
   );
 }
 
