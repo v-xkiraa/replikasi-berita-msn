@@ -374,7 +374,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  height: 34px;
+  height: 24px;
   padding: 0 212px 0 240px;
   background: var(--msn-surface);
   font-size: 13px;
@@ -393,7 +393,7 @@
 .footer-feedback {
   position: fixed;
   right: 25px;
-  bottom: 6px;
+  bottom: 0;
   z-index: 1031;
   display: flex;
   align-items: center;
@@ -425,5 +425,136 @@
   }
   .footer-feedback {
     right: 12px;
+  }
+}
+
+/* TAUTAN & MENU FOOTER */
+.footer a {
+  color: inherit;
+  text-decoration: none;
+}
+.footer a:hover {
+  text-decoration: underline;
+}
+.footer-more {
+  position: relative;
+}
+.footer-more > button {
+  display: flex;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+.footer-menu {
+  position: absolute;
+  right: 0;
+  bottom: 34px;
+  width: 220px;
+  padding: 10px 0;
+  border: 1px solid var(--msn-border);
+  background: var(--msn-surface);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+}
+.footer .footer-menu a {
+  display: block;
+  padding: 8px 16px;
+}
+
+/* MODAL UMPAN BALIK */
+.feedback-dialog {
+  max-width: 372px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.feedback-backdrop.show {
+  opacity: 0.3;
+}
+.feedback {
+  padding: 26px;
+  background: #f7f7f7;
+  font-size: 14px;
+}
+.feedback-close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: flex;
+  padding: 4px;
+  border: 0;
+  background: none;
+}
+.feedback-title {
+  margin-bottom: 18px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.feedback-label {
+  margin: 10px 0 4px;
+  color: var(--msn-muted);
+  font-size: 12px;
+}
+.feedback-label.required::after {
+  content: " *";
+  color: #c50f1f;
+}
+.feedback .form-control,
+.feedback .form-select {
+  border-radius: 2px;
+  font-size: 14px;
+}
+.feedback textarea {
+  resize: none;
+}
+.feedback-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+.feedback-check input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+.feedback-note {
+  margin: 16px 0 8px;
+  font-size: 11px;
+}
+.feedback-privacy {
+  color: var(--msn-link);
+  font-size: 11px;
+  text-decoration: none;
+}
+.feedback-buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+.feedback-buttons button {
+  flex: 1;
+  height: 32px;
+  border: 0;
+  border-radius: 16px;
+  font-weight: 600;
+}
+.feedback-cancel {
+  background: #e5e5e5;
+}
+.feedback-send {
+  background: #0078d4;
+  color: #fff;
+}
+.feedback-send:disabled {
+  opacity: 0.35;
+}
+
+@media (max-width: 575.98px) {
+  .feedback-dialog {
+    max-width: calc(100% - 24px);
+  }
+  .footer-menu {
+    width: 180px;
   }
 }
