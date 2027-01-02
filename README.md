@@ -16,10 +16,10 @@ Replikasi tampilan halaman detail video berita MSN Indonesia sebagai tugas kulia
 - [x] Pemutar video dengan kontrol sendiri
 - [x] Info video: ikuti dan lihat lebih banyak
 - [x] Aksi video: suka, tidak suka, simpan, bagikan
-- [ ] Sidebar: iklan dan Berita Teratas
-- [ ] Iklan sponsor di sela video
-- [ ] Footer dan umpan balik
-- [ ] Tampilan video sesuai parameter `/video/:videoId`
+- [x] Sidebar: iklan dan Berita Teratas
+- [x] Iklan sponsor di sela video
+- [x] Footer dan umpan balik
+- [x] Tampilan video sesuai parameter `/video/:videoId`
 
 ## Cara Menjalankan
 
